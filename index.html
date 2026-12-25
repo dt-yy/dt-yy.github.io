@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OmniDocBench-Sci Leaderboard</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb;
+    --brand:#5b5bd6; --brand2:#7c3aed; --green:#0f7b4f; --amber:#9a6700; --red:#b42318;
+    --shadow:0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1180px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em}
+  .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800}
+  .nav .links{display:flex;gap:16px;margin-left:8px;color:var(--muted);font-size:13px}
+  .nav .links a:hover{color:var(--ink)}
+  .spacer{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:#c7cbd6}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+  .hero h1{font-size:32px;line-height:1.15;margin:0 0 10px;letter-spacing:-.03em}
+  .hero p{color:var(--muted);margin:0;max-width:720px}
+  .hero .meta{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 24px;color:var(--muted);font-size:12px}
+  .hero .meta b{color:var(--ink)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tab{padding:9px 14px;border:0;background:transparent;color:var(--muted);border-radius:8px 8px 0 0;cursor:pointer;font-weight:600;font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);background:#fcfcfe}
+  .search{flex:1;min-width:220px}
+  input,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink)}
+  .toolbar select{width:auto}
+  .table-wrap{overflow:auto}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:900px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{position:sticky;top:0;background:#fff;color:var(--muted);font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.02em;z-index:2;cursor:pointer;user-select:none}
+  th:hover{color:var(--ink)}
+  tbody tr:hover{background:#f5f4ff}
+  .rank{width:48px;color:var(--muted)}
+  .model{font-weight:650}
+  .method{display:inline-block;background:#f2f4f8;border-radius:999px;padding:2px 8px;font-size:11.5px;color:#475467}
+  .num{font-variant-numeric:tabular-nums}
+  .best{font-weight:750}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+  .badge.passed{color:var(--green);background:#ecfdf3;border-color:#b7e4c7}
+  .badge.review{color:var(--amber);background:#fff8e6;border-color:#f1d48b}
+  .badge.flagged{color:var(--red);background:#ffefed;border-color:#f5b5ad}
+  .foot{padding:12px 16px;color:var(--muted);font-size:12px;background:#fcfcfe}
+  .note{color:var(--muted);font-size:12px;margin-top:14px}
+  .note a{color:var(--brand)}
+  .empty{padding:40px 16px;text-align:center;color:var(--muted)}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px}
+  @media (max-width:800px){ .nav .links{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand"><div class="logo">ODB</div>OmniDocBench-Sci</div>
+    <div class="links">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="https://github.com/opendatalab/OmniDocBench-Sci">GitHub</a>
+      <a href="https://github.com/opendatalab/OmniDocBench-Sci#readme">Docs</a>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn primary" href="https://github.com/opendatalab/OmniDocBench-Sci/issues/new?labels=submission&amp;title=%5BSubmission%5D+%3Cmodel+name%3E">Submit</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>OmniDocBench-Sci Leaderboard</h1>
+    <p>Document parsing evaluation across tracks. Dataset construction, annotation schema and evaluation scripts live in the GitHub repository; this page only renders the published results.</p>
+    <div class="meta">
+      <span>Version <b id="m-version">—</b></span>
+      <span>Updated <b id="m-updated">—</b></span>
+      <span>Entries <b id="m-count">—</b></span>
+    </div>
+  </section>
+
+  <section class="panel" id="leaderboard">
+    <div class="tabs" id="tabs"></div>
+    <div class="toolbar">
+      <input class="search" id="search" placeholder="Search model or method" />
+      <select id="method"><option value="">All methods</option></select>
+    </div>
+    <div class="table-wrap"><table id="board"><thead></thead><tbody></tbody></table></div>
+    <div class="foot" id="foot"></div>
+  </section>
+
+  <p class="note" id="note"></p>
+</main>
+
+<footer>
+  Data source: <code>docs/data/leaderboard.json</code> · Built with GitHub Pages
+</footer>
+
+<script>
+const AUDIT = {
+  passed: '<span class="badge passed">passed</span>',
+  review: '<span class="badge review">review</span>',
+  flagged: '<span class="badge flagged">flagged</span>'
+};
+
+const COLUMNS = [
+  {key:'rank',  label:'#',                        cls:'rank'},
+  {key:'model', label:'Model',                    sortable:true, fmt:v=>`<span class="model">${esc(v)}</span>`},
+  {key:'method',label:'Methods',                  sortable:true, fmt:v=>v?`<span class="method">${esc(v)}</span>`:''},
+  {key:'size',  label:'Size',                     sortable:true},
+  {key:'overall',label:'Overall ↑',               sortable:true, dir:'desc', num:2},
+  {key:'text_edit',label:'Text<sup>Edit</sup> ↓', sortable:true, dir:'asc',  num:4},
+  {key:'formula_cdm',label:'Formula<sup>CDM</sup> ↑', sortable:true, dir:'desc', num:2},
+  {key:'table_teds',label:'Table<sup>TEDS</sup> ↑',   sortable:true, dir:'desc', num:2},
+  {key:'table_teds_s',label:'Table<sup>TEDS-S</sup> ↑',sortable:true, dir:'desc', num:2},
+  {key:'reading_order_edit',label:'Read Order<sup>Edit</sup> ↓', sortable:true, dir:'asc', num:4},
+  {key:'date',  label:'Date',                     sortable:true},
+  {key:'audit', label:'Audit', fmt:v=>AUDIT[v] || ''}
+];
+
+let DATA = null, active = null, sortKey = 'overall', sortDir = 'desc';
+
+function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtNum(v, d){ return (v === null || v === undefined || v === '') ? '—' : Number(v).toFixed(d); }
+
+async function load(){
+  try{
+    const r = await fetch('data/leaderboard.json', {cache:'no-store'});
+    DATA = await r.json();
+  }catch(e){
+    document.getElementById('foot').textContent = 'Failed to load data/leaderboard.json';
+    return;
+  }
+  const tracks = Object.keys(DATA.tracks || {});
+  active = tracks[0] || null;
+  document.getElementById('m-version').textContent = DATA.version || '—';
+  document.getElementById('m-updated').textContent = DATA.updated || '—';
+  document.getElementById('note').innerHTML = DATA.note ? esc(DATA.note) : '';
+  renderTabs(tracks);
+  renderMethods();
+  render();
+}
+
+const TRACK_LABELS = {
+  general: 'General', sci: 'Sci', multilingual: 'Multilingual',
+  snapshot: 'Snapshot', 'materials-chart': 'Materials-Chart'
+};
+
+function renderTabs(tracks){
+  document.getElementById('tabs').innerHTML = tracks.map(k =>
+    `<button class="tab ${k===active?'active':''}" data-track="${esc(k)}">${esc(TRACK_LABELS[k] || k)}</button>`
+  ).join('');
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    active = b.dataset.track; sortKey='overall'; sortDir='desc';
+    renderTabs(tracks); renderMethods(); render();
+  });
+}
+
+function rowsOf(track){ return (DATA.tracks[track] || []).slice(); }
+
+function renderMethods(){
+  const set = [...new Set(rowsOf(active).map(r => r.method).filter(Boolean))].sort();
+  const sel = document.getElementById('method');
+  sel.innerHTML = '<option value="">All methods</option>' + set.map(m => `<option>${esc(m)}</option>`).join('');
+}
+
+function render(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const m = document.getElementById('method').value;
+  let rows = rowsOf(active)
+    .filter(r => (!q || (r.model + ' ' + (r.method||'')).toLowerCase().includes(q)) && (!m || r.method === m));
+
+  const col = COLUMNS.find(c => c.key === sortKey) || {};
+  rows.sort((a,b) => {
+    const x = a[sortKey], y = b[sortKey];
+    if (x === y) return 0;
+    if (x === null || x === undefined) return 1;
+    if (y === null || y === undefined) return -1;
+    const cmp = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y));
+    return sortDir === 'asc' ? cmp : -cmp;
+  });
+  rows.forEach((r,i) => r.rank = i + 1);
+
+  const bests = {};
+  COLUMNS.filter(c => c.num !== undefined).forEach(c => {
+    const vals = rows.map(r => r[c.key]).filter(v => typeof v === 'number');
+    if (vals.length) bests[c.key] = c.dir === 'asc' ? Math.min(...vals) : Math.max(...vals);
+  });
+
+  document.querySelector('#board thead').innerHTML = '<tr>' + COLUMNS.map(c =>
+    `<th data-key="${c.key}" title="${c.sortable?'Click to sort':''}">${c.label}${sortKey===c.key ? (sortDir==='asc'?' ▲':' ▼') : ''}</th>`
+  ).join('') + '</tr>';
+
+  document.querySelector('#board tbody').innerHTML = rows.length ? rows.map(r => '<tr>' + COLUMNS.map(c => {
+    let v = r[c.key];
+    if (c.num !== undefined){
+      const isBest = typeof v === 'number' && v === bests[c.key];
+      return `<td class="num ${isBest?'best':''}">${fmtNum(v, c.num)}</td>`;
+    }
+    if (c.fmt) return `<td class="${c.cls||''}">${c.fmt(v, r)}</td>`;
+    return `<td class="${c.cls||''}">${esc(v ?? '—')}</td>`;
+  }).join('') + '</tr>').join('') : '';
+
+  document.querySelector('#board tbody').innerHTML ||= `<tr><td colspan="${COLUMNS.length}" class="empty">No entries</td></tr>`;
+
+  document.querySelectorAll('#board thead th').forEach(th => th.onclick = () => {
+    const k = th.dataset.key;
+    const c = COLUMNS.find(x => x.key === k);
+    if (!c || !c.sortable) return;
+    if (sortKey === k) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+    else { sortKey = k; sortDir = c.dir || 'desc'; }
+    render();
+  });
+
+  document.getElementById('m-count').textContent = rowsOf(active).length;
+  document.getElementById('foot').textContent =
+    `${TRACK_LABELS[active] || active} · ${rows.length} entries shown · bold = best in column`;
+}
+
+document.getElementById('search').oninput = render;
+document.getElementById('method').onchange = render;
+load();
+</script>
+</body>
+</html>
